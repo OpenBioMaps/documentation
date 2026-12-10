@@ -15,6 +15,23 @@ ezt a dokumentációt a telepítés alatt álló verzióhoz mellékelt fájlokka
 Ne tároljon valódi jelszavakat, klienstitkokat, titkosítási kulcsokat vagy más
 hitelesítési adatokat dokumentációban vagy forráskód-tárolóban.
 
+Kérés- és bejelentkezési korlátok
+=================================
+
+A Supervisor **Request security check** része mutatja a Redis-kapcsolatot
+és a kérésellenőrzés állapotát. Parancssorban ezt a
+``supervisor security status`` paranccsal ellenőrizheti. Az ``enable`` és
+``disable`` alparancs a rendszerszintű beállítást kezeli. Egyes projektek
+a ``SECURITY_CHECK`` konfigurációs beállítással kapcsolhatják be az ellenőrzést.
+
+A beállított kéréskorlát túllépésekor a projekt emberi ellenőrzést kérhet
+a látogatóktól. Bekapcsolt ellenőrzésnél a sikertelen jelszavas belépések
+gyakoriságát is ugyanez a Redis-kapcsolat korlátozza. Fordított proxy mögött
+állítsa be az Apache-ot úgy, hogy a megbízható proxytól kapott klienscímet
+használja a számláláshoz. Ha a Redis elérhetetlen, az alkalmazás naplózza
+a hibát és folytatja a kérések kiszolgálását.
+
+
 Supervisor
 ==========
 
@@ -45,6 +62,23 @@ felületén keresztül is elérhetővé tehető.
 A Supervisor elérését korlátozza a megbízható adminisztrátorokra. Használjon
 HTTPS-t és erős, egyedi jelszót, továbbá fontolja meg további hálózati szintű
 korlátozások alkalmazását.
+
+Karbantartási időszakok
+-----------------------
+
+A Supervisorban dátum és percben vagy órában megadott időtartam alapján
+ütemezhet rendszer- vagy projektkarbantartást. Az aktív
+rendszerkarbantartás elsőbbséget élvez a projektkarbantartással szemben.
+Az ütemezés a szerver időzónájában jelenik meg. A kezdés előtti utolsó
+24 órában az alkalmazás értesítést jelenít meg.
+
+Mentéskor másolja ki a visszaigazoló oldalon megjelenő hozzáférési kódot.
+Karbantartás közben írja be a kódot a karbantartási oldalon az alkalmazás
+használatához. A bejelentkezési és projektjogosultságok továbbra is érvényesek.
+A kód az aktuális rendszer- vagy projektkarbantartási időszakra szól.
+Az elveszett kód helyett újat hozhat létre, vagy a karbantartás lezárása
+nélkül visszavonhatja a hozzáférést. A korábbi IP-alapú kivételekhez ebben
+a kiadásban létre kell hozni hozzáférési kódot.
 
 A Supervisor jelszavának újbóli létrehozása
 -------------------------------------------

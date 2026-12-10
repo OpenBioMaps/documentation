@@ -22,6 +22,20 @@ közötti kapcsolatokat.
    csak egy adott kliens támogat.
 
 
+Listaforrások szerkesztése
+----------------------------
+
+Az űrlapmező listaszerkesztőjében kézi és adatbázisból származó listák,
+valamint az adott űrlaphoz elérhető Listakezelő- és Osztályozás-források
+választhatók. Mentés előtt ellenőrizze a beállításokat és az előnézetet.
+A JSON lapon ugyanazt a definíciót szerkesztheti, kulcs- és
+értékjavaslatokkal. Adatbázislista esetén válassza ki a sémát, a táblát,
+az érték- és címkeoszlopot, majd adja meg a szükséges előszűrőket.
+Az osztályozási forrást a :doc:`Terepi felmérések szervezése <project_workflows>`
+fejezet mutatja be.
+
+Az API-űrlapokhoz készült webes felületet az :doc:`űrlapkitöltési útmutató <form_editor>` mutatja be.
+
 Az elérhető űrlapok listája
 ---------------------------
 

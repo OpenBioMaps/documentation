@@ -124,6 +124,9 @@ locations.
 The information displayed on the map depends on the selected project, the
 downloaded data, and the project's configuration.
 
+For shapes shared through survey tasks, see the synchronisation and fieldwork
+steps in :doc:`Organising field surveys <project_workflows>`.
+
 Forms screen
 ^^^^^^^^^^^^
 

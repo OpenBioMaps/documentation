@@ -79,6 +79,10 @@ Nextcloud-fiókba töltenek fel képeket; egy, az OpenBioMaps-projektre épülő
 alkalmazás elemzi ezeket a képeket, majd visszatölti őket a
 Nextcloud-fiókba.
 
+Kiválasztott feltöltőűrlapok csatolmányainak automatikus másolásához lásd
+a ``nextcloud_attachment_sync`` modult a :doc:`Modulok <modules>` fejezetben.
+
+
 API-kliensek
 ============
 Az OpenBioMaps programozható felületeket is biztosít külső

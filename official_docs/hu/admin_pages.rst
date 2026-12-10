@@ -1,6 +1,12 @@
 .. _project_administration:
 
 Projektadminisztráció
+Az adminisztrációs kártyán lévő kitűzővel az oldalt felveheti a profil
+oldalsávjára, az eredeti kategóriájába. A kitűző ismételt használatával
+eltávolíthatja a hivatkozást. A kitűzés személyes és az aktuális projektre
+vonatkozik. Az oldal elérését a projektben meglévő jogosultságok szabályozzák.
+A kártyaként megjelenő moduladminisztrációs oldalak is kitűzhetők.
+
 *********************
 
 **A projektadminisztrációhoz kapcsolódó oldalak:**

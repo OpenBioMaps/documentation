@@ -15,6 +15,24 @@ această documentație cu fișierele livrate împreună cu versiunea implementat
 Nu stocați parole reale, secrete ale clienților, chei de criptare sau alte
 date de autentificare în documentație sau într-un depozit de cod sursă.
 
+Limite pentru cereri și autentificare
+=====================================
+
+Secțiunea **Request security check** din Supervisor arată conexiunea
+Redis și starea verificării cererilor. Din linia de comandă, folosiți
+``supervisor security status``. Subcomenzile ``enable`` și ``disable``
+gestionează setarea la nivel de sistem. Proiectele o pot activa individual
+prin ``SECURITY_CHECK`` în configurație.
+
+Când traficul depășește limitele configurate, proiectul poate cere
+vizitatorilor o verificare că sunt persoane. Cu verificarea activată,
+încercările eșuate de autentificare prin parolă sunt limitate prin aceeași
+conexiune Redis. În spatele unui proxy invers, configurați Apache să
+recunoască adresa clientului transmisă de proxy-ul de încredere, astfel
+încât cererile să fie numărate după adresa clientului. Dacă Redis devine
+indisponibil, aplicația înregistrează eroarea și continuă să răspundă.
+
+
 Supervisor
 ==========
 
@@ -45,6 +63,22 @@ prin interfața de administrare a proiectului.
 Limitați accesul la Supervisor la administratorii de încredere. Utilizați
 HTTPS și o parolă puternică și unică și luați în considerare restricții
 suplimentare la nivel de rețea.
+
+Intervale de mentenanță
+-----------------------
+
+În Supervisor, stabiliți o dată și o durată în minute sau ore pentru
+mentenanța la nivel de sistem sau de proiect. Un interval activ de sistem
+are prioritate față de un interval de proiect. Programul apare în fusul orar
+al serverului. În ultimele 24 de ore înainte de început apare o notificare.
+
+La salvare, copiați codul de acces afișat pe pagina de confirmare. În timpul
+mentenanței, introduceți codul pe pagina de mentenanță pentru a continua să
+folosiți aplicația. Regulile de autentificare și de acces la proiect rămân
+valabile. Codul este valabil pentru intervalul curent de sistem sau de
+proiect. Puteți genera un cod nou dacă l-ați pierdut sau puteți revoca
+accesul în timpul intervalului. Excepțiile anterioare bazate pe adresa IP
+necesită un cod generat în această versiune.
 
 Regenerarea parolei Supervisor
 ------------------------------

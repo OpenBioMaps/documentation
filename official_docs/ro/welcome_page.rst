@@ -55,6 +55,20 @@ proiectului în locul editării directe a fișierului
 efectuate de un administrator de server și testate înainte de a fi
 implementate pentru utilizatori.
 
+Aspectul paginii pentru diferite categorii de utilizatori
+---------------------------------------------------------
+
+În editorul Gridbox, folosiți selectorul de public pentru a edita aspectul
+implicit sau a adăuga un aspect pentru administratorii proiectului,
+utilizatorii autentificați ori un grup de proiect. Pentru utilizatorii
+autentificați are prioritate aspectul administratorilor, urmat de primul
+grup care corespunde și apoi de aspectul pentru utilizatorii autentificați.
+Vizitatorii și utilizatorii fără aspect corespunzător văd aspectul implicit.
+
+Selectați un prag de lățime a ecranului pentru a ajusta coloanele, spațierea
+și poziția elementelor. Salvați și verificați pagina la lățimile vizate, cu
+conturi din fiecare categorie configurată.
+
 Aplicație pentru pagina personalizată
 -------------------------------------
 
@@ -183,3 +197,15 @@ diferite proiecte.
 
    Pagină de destinație încorporată cu o aplicație personalizată integrată
    pentru gestionarea proiectului.
+
+Suprascrierea locală a fișierelor temei aplicației
+--------------------------------------------------
+
+Un proiect poate suprascrie fișiere individuale ale temei aplicației.
+Puneți fișierul înlocuitor sub ``local/styles/app/<template>/``, cu aceeași
+cale relativă ca fișierul din ``styles/app/<template>/``. Tema de bază
+furnizează celelalte fișiere. Vizualizările, fragmentele și modelele
+de vizualizare sunt căutate separat. Pentru un proiect Apache existent,
+aplicați din Supervisor actualizarea **Enable application theme asset
+inheritance** pentru a servi fișierele suprascrise la adresele obișnuite ale
+temei. Tema paginii principale se configurează separat.

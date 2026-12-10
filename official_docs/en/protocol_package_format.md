@@ -142,6 +142,40 @@ values, except for the currently supported application-resolved defaults
 `_email`, `_login_name`, and `_login_email`. Other magic values require explicit
 installer support before packages can use them.
 
+### Conditional field rules
+
+A field can define a `conditional_rules` list for the mobile app. The rules
+can hide a field, make it required or read-only, set a literal value or copy
+another field's value. The classic web form ignores these rules.
+
+Each rule has `conditions` and at least one effect. A condition refers to a
+column ID from the same form by `name`. Its `values` uses one of `exact`,
+`regexp`, `range` or `not-range`. Comparisons use strings, and both `min` and
+`max` are required for ranges. Use `AND` or `OR` to combine conditions.
+Regular expressions use the subset shared by PCRE and JavaScript. Look-behind,
+named groups and inline modifiers are unsupported.
+
+`field-state` accepts boolean `hidden`, `obligatory` and `readonly` flags.
+When the condition stops matching, the field returns to its configured state.
+A hidden field is saved empty. `field-value` accepts either a string `set`
+or a `copy-from` column ID and runs when the condition becomes true.
+
+Before installation, apply the Supervisor update **Conditional field rules**.
+The installer remaps references to the installed columns, and the Project API
+serves the rules to the mobile app. On upgrade, the installer applies rules
+only to new fields.
+
+```yaml
+- column: individual_count
+  type: numeric
+  conditional_rules:
+    - conditions: {name: observed, values: {exact: "yes"}}
+      field-state: {hidden: false, obligatory: true}
+```
+
+### Field and storage types
+
+
 Version 1 field and storage type compatibility is:
 
 | Form field type | Compatible column |

@@ -19,6 +19,19 @@ relationships between fields.
    particular client.
 
 
+Editing list sources
+----------------------------
+
+The field's list editor offers manual lists, database lists and, when
+enabled and available for the form, List Manager and Classification sources.
+Use the settings and preview to check the list before saving. The JSON tab
+edits the same definition and provides suggestions for keys and values.
+For database lists, select the schema, table and value and label columns,
+then add any prefilters. The Classification source is described in
+:doc:`Organising field surveys <project_workflows>`.
+
+For the separate web workspace for API forms, see :doc:`Form editor <form_editor>`.
+
 List of available forms
 -----------------------
 

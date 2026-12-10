@@ -40,6 +40,19 @@ editing ``local_vars.php.inc`` directly. Direct configuration changes should
 be made by a server administrator and tested before they are deployed to
 users.
 
+Layouts for different audiences
+-------------------------------
+
+In the Gridbox main-page editor, use the audience selector to edit the
+default layout or add a layout for project masters, signed-in users or a
+project group. For signed-in users, the master layout takes priority,
+followed by the first matching group layout and then the signed-in layout.
+Visitors and users without a matching layout see the default.
+
+Select a screen-width breakpoint to adjust columns, spacing and widget
+placement. Save and check the page at the intended screen widths with
+accounts from each configured audience.
+
 Custom page application
 -----------------------
 
@@ -158,3 +171,14 @@ The following screenshots show landing pages used by different projects.
 
    Built-in landing page with an integrated custom project-management
    application.
+
+Local application theme overrides
+---------------------------------
+
+A project can override individual files in the application theme. Place a
+replacement under ``local/styles/app/<template>/`` using the same relative
+path as the file under ``styles/app/<template>/``. The base theme supplies the
+remaining files. Views, partials and view models are resolved independently.
+For an existing Apache project, apply **Enable application theme asset
+inheritance** in Supervisor to serve overridden assets at the usual theme
+URLs. Main-page themes are configured separately.

@@ -69,6 +69,24 @@ OpenBioMaps metadata before they can be used through the web application.
    be imported safely.
 
 
+Importing CSV data
+------------------
+
+In **Database tables and columns**, open **Import table**. Select the target
+schema, enter the table name and choose the CSV file. Set the separator,
+quote character and encoding, then inspect the preview before importing.
+A new table name can be up to 24 characters and must start with a lowercase
+letter or underscore. The remaining characters can also include digits.
+
+Leave the option to delete existing rows clear when keeping the data in
+an existing target table. Enable row-by-row error reporting if you need to
+identify individual failing rows. After import, inspect the table and
+configure its project roles and forms as needed. If the import is unavailable,
+ask the server administrator to check the CSV processor installation.
+The installation needs the **CSV import python environment install**
+Supervisor update.
+
+
 Naming tables and columns
 -------------------------
 
@@ -431,6 +449,11 @@ names can be assigned to the following documented categories:
 
 Names stored in the taxon table are used by taxon-related search interfaces
 and by background jobs that detect or repair taxon names.
+
+In the Linnaeus editor, use the project-configured name languages when
+editing taxon names. Changes remain in a draft until saved, and Cancel
+discards them. Returning to the browser preserves the current filters,
+page and selection. Select all applies to the current results page.
 
 .. TODO: Confirm the current category names and correct the source-interface
    spelling of ``misspelled`` if necessary. Document the relationships

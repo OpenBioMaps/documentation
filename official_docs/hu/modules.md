@@ -279,7 +279,71 @@ Az újonnan feltöltött alakzatok alapértelmezés szerint nem láthatók más 
 
 Ha egy feltöltési űrlap `obm_geometry` mezőt használ, annak térképvezérlője felkínálhatja a **Geometria listából** lehetőséget. Egy elnevezett alakzat kiválasztása beilleszti annak WKT-geometriáját a feltöltési mezőbe.
 
+A profil geometriaoldalán szűrheti a saját, megosztott és nyilvános
+alakzatokat. Töltsön fel GeoJSON- vagy KML-fájlt, vagy jelölje ki együtt
+a Shapefile összetevőit. A listából megtekintheti az alakzatokat a térképen,
+és exportálhatja a kijelölést. Az adminisztrációs nézet mutatja a tényleges
+mobilfeltöltési jogosultságot, beleértve a felmérési feladatok megosztásait.
+
 **Paraméterek:** Nincsenek. A modul a saját adminisztrációs felületét használja.
+
+A geometriák, az osztályozás, a feladatkiosztás és a tudástesztek közös használatát a :doc:`Terepi felmérések szervezése <project_workflows>` fejezet mutatja be.
+
+### `form_editor`
+
+Lásd az :doc:`Űrlapok kitöltése és rekordok böngészése <form_editor>` fejezetet.
+
+### `municipality_dashboard`
+
+Lásd a :doc:`Települési irányítópult <municipality_dashboard>` fejezetet.
+
+### `nextcloud_attachment_sync`
+
+Az OpenBioMaps 5.31-től a `nextcloud_attachment_sync` modul a kijelölt
+feltöltőűrlapokhoz újonnan csatolt fájlokat a Nextcloudba másolja. A szabályok
+űrlaponként állíthatók be, így az ugyanabba a táblába író űrlapok eltérő
+célmappát használhatnak. A fájlok az eredeti URL-jükön is elérhetők maradnak
+az OpenBioMapsban. A kezdeti szinkronizálás hatóköre az új csatolmányokra
+terjed ki. A későbbi szerkesztés vagy eltávolítás után a Nextcloud-másolat
+megmarad.
+
+A másolás a sikeres beküldés után fut. Webes, mobilos és API-beküldésből,
+valamint szerkesztéskor hozzáadott fájlokból is készülhet másolat. A másolat
+fájlneve egy állandó csatolmányazonosítót is tartalmaz, így az azonos eredeti
+nevű fájlok megkülönböztethetők.
+
+1. Kérje meg a szerveradminisztrátort, hogy a projekt `local_vars.php.inc`
+   fájljának `NEXTCLOUD_ATTACHMENT_SYNC_SECRETS` beállításában rendeljen egy
+   titokhivatkozáshoz HTTPS Nextcloud URL-t, szolgáltatásfiókot és az
+   alkalmazásjelszót tartalmazó környezeti változót. A jelszó a webes
+   szolgáltatás és a :doc:`háttérfeldolgozó <jobs>` számára is legyen elérhető.
+2. A **Projektadminisztráció → Modulok** oldalon regisztrálja és engedélyezze
+   a modult projektszinten, mindenki számára, csoportkorlátozás nélkül.
+   Projektadminisztrátorként nyissa meg a modul adminisztrációs oldalát.
+   Adja meg a regisztrált URL-t és felhasználónevet, válassza ki a
+   titokhivatkozást, és állítsa be a relatív célmappát. A kapcsolatellenőrzés
+   egy próbafájl létrehozásával és törlésével ellenőrzi az írási jogot.
+3. Mentse a beállításokat, és adjon engedélyezett szabályt minden
+   szinkronizálandó űrlaphoz. Válasszon relatív mappasablont, például
+   `{user}/{date}` vagy `{user}/{record.site_code}`. Ellenőrizze az útvonalat
+   a mezőválasztóval és az előnézettel, majd küldjön be egy próbafájlt, és
+   ellenőrizze a feladat eredményét.
+4. A modul oldalán ellenőrizze a függő és sikertelen feladatokat. A hiba
+   javítása után itt indítsa újra a sikerteleneket. Az újrapróbálkozás az
+   eredeti célbeállítást használja. A modul letiltása szünetelteti az új
+   másolásokat, a szabályok, az előzmények és a másolatok megmaradnak.
+   Egy folyamatban lévő másolás még befejeződhet.
+
+A `{user}` a fájlt csatoló OpenBioMaps-felhasználó, a `{date}` a beküldés napja
+a projekt időzónájában. A `{list_id}` a megfigyelési lista azonosítója.
+A `{record.<column>}` a mentett rekordból olvas. Az `{upload.<column>}` a
+feltöltésből, a `{list.<column>}` a lista fejlécéből olvas. Egyetlen
+metaadatértékhez használja az `{upload.metadata.<key>}` vagy
+`{list.metadata.<key>}` alakot. Egy kötelező érték hiánya megakaszthatja a
+másolást a hiba javításáig.
+
+A modul a közös háttérfeldolgozót használja. A kameracsapda-integráció saját
+beállításokat használ.
 
 ### `photos`
 
@@ -517,14 +581,6 @@ A modul modulspecifikus adatbázis-objektumokat hoz létre vagy használ. Enged�
 
 **Paraméterek:** Nincsenek dokumentálva.
 
-### `nextcloud_connect`
-
-A `nextcloud_connect` modul összekapcsolja az OpenBioMaps rendszert egy Nextcloud-kiszolgálóval. Felhasználóiprofil-integrációt biztosít, és JWT-tokeneket bocsát ki hitelesítéshez.
-
-A Nextcloud URL-jeit, hitelesítő adatait, aláírási titkait, tokenjeinek élettartamát és TLS-ellenőrzését biztonságosan, a telepített kiadás által elvárt mechanizmusokon keresztül kell konfigurálni.
-
-**Paraméterek:** Nincsenek dokumentálva.
-
 ### `validation`
 
 A `validation` modul belső API-t és adminisztrációs felületet biztosít az adatérvényesítési algoritmusokhoz.
@@ -581,26 +637,19 @@ A modul megvalósítása többek között a következő metódusokat teszi elér
 
 ```json
 {
-  "layer_options": [
-    "kef_5 (layer_data_grid)",
-    "original (layer_data_points)"
-  ]
+  "layer_options": {
+    "original": ["layer_data_points", "layer_data_grid"],
+    "kef_5": ["layer_data_grid"]
+  },
+  "filter_query": ["layer_data_points"]
 }
 ```
 
-Minden `layer_options` bejegyzés egy geometriaoszlopot társít egy MapServer-réteghez:
-
-- a zárójel előtti szöveg a `YOURTABLE_qgrids` egyik oszlopa; és
-- a zárójelen belüli szöveg a megfelelő MapServer-réteg neve.
-
-A példában:
-
-- a `kef_5` a `YOURTABLE_qgrids` geometriaoszlopa;
-- a `layer_data_grid` a megjelenítéséhez használt MapServer-poligonréteg;
-- az `original` a forrásgeometriát tárolja; és
-- a `layer_data_points` az eredeti pontokat jeleníti meg.
-
-Egy rácsgeometriához kompatibilis MapServer-réteg szükséges. A `layer_data_grid` rétegnek például poligonrétegnek kell lennie, ha poligonrácsokat jelenít meg.
+A `layer_options` kulcsai a `YOURTABLE_qgrids` geometriaoszlopait jelölik.
+Minden kulcshoz MapServer-rétegnevek rendezett listája tartozik. Az első kulcs
+az alapértelmezett. Az opcionális `filter_query` a felsorolt rétegnevekre
+korlátozza a lekérdezést. Frissítéskor a régi, zárójelben szereplő
+rétegneveket tartalmazó szöveglistát alakítsa át erre az objektumformára.
 
 #### Rácstábla
 
@@ -1214,6 +1263,10 @@ A `text_filter2` modul fejlett taxonómiai és általános szöveges szűrőket 
 ```
 
 A további beállítások a modul felhasználói felületén vagy projektspecifikus konfigurációban kezelhetők.
+
+Egy megfigyelési lista rekordjai a listaösszesítő hivatkozásával vagy
+az `obm_observation_list_id:<uuid>` lekérdezéssel nyithatók meg. A szűrő
+a projekt feltöltési metaadataiból olvassa a lista azonosítóját.
 
 ### `transform_data`
 

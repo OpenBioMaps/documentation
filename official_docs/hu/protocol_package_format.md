@@ -158,6 +158,43 @@ literális értékek, kivéve a jelenleg támogatott, alkalmazás által feloldo
 csak akkor használhatók a csomagokban, ha a telepítő kifejezetten támogatja
 őket.
 
+### Feltételes mezőszabályok
+
+Egy mezőhöz `conditional_rules` lista adható meg a mobilalkalmazás számára.
+A szabály elrejtheti a mezőt, kötelezővé vagy csak olvashatóvá teheti,
+rögzített értéket állíthat be, vagy másik mezőből másolhat. A klasszikus webes
+űrlap figyelmen kívül hagyja ezeket a szabályokat.
+
+Minden szabályban szerepel a `conditions` és legalább egy művelet. A feltétel
+`name` kulcsa ugyanazon űrlap egyik oszlopazonosítójára hivatkozik. A `values`
+az `exact`, `regexp`, `range` vagy `not-range` egyikét tartalmazza. Az
+összehasonlítások szöveges értékeket használnak. Tartományhoz a `min` és a
+`max` is szükséges. A feltételek `AND` vagy `OR` alatt kombinálhatók.
+A reguláris kifejezések a PCRE és a JavaScript közös részhalmazát használják.
+A visszatekintés, az elnevezett csoportok és a kifejezésbe írt módosítók
+nem támogatottak.
+
+A `field-state` logikai `hidden`, `obligatory` és `readonly` jelzőket fogad.
+A feltétel megszűnésekor a mező visszaáll a beállított állapotába. A rejtett
+mező üresen mentődik. A `field-value` szöveges `set` értéket vagy
+`copy-from` oszlopazonosítót fogad, és a feltétel teljesülésekor lép működésbe.
+
+Telepítés előtt alkalmazza a Supervisor **Conditional field rules**
+frissítését. A telepítő a hivatkozásokat a telepített oszlopokra képezi le,
+a Project API pedig továbbítja a szabályokat a mobilalkalmazásnak.
+Frissítéskor a telepítő csak az új mezőkön alkalmazza a szabályokat.
+
+```yaml
+- column: individual_count
+  type: numeric
+  conditional_rules:
+    - conditions: {name: observed, values: {exact: "yes"}}
+      field-state: {hidden: false, obligatory: true}
+```
+
+### Mező- és tárolási típusok
+
+
 Az 1. verzió mező- és tárolási típusainak kompatibilitása:
 
 | Űrlapmező típusa | Kompatibilis oszlop |

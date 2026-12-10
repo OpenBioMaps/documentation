@@ -72,6 +72,10 @@ utilizatorii încarcă imagini într-un cont Nextcloud; o aplicație construită
 cadrul proiectului OBM analizează apoi aceste imagini și le încarcă înapoi în 
 contul Nextcloud.
 
+Pentru copierea automată a atașamentelor din formularele de încărcare
+selectate, consultați ``nextcloud_attachment_sync`` în :doc:`Module <modules>`.
+
+
 Clienți API
 ===========
 OpenBioMaps oferă și interfețe programatice pentru aplicații client externe. Una 

@@ -58,6 +58,10 @@ Google Drive, Microsoft OneDrive and Dropbox. Nextcloud can, of course, be integ
 as demonstrated by the Camptrap database, where users upload images to a Nextcloud account; an application 
 built on the OBM project then analyses these images and uploads them back to the Nextcloud account.
 
+For automatic copying of attachments from selected upload forms, see
+``nextcloud_attachment_sync`` in :doc:`Module administration <modules>`.
+
+
 API clients
 ===========
 OpenBioMaps also provides programmatic interfaces for external client

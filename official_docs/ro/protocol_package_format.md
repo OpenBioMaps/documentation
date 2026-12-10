@@ -163,6 +163,44 @@ implicite sunt literale, cu excepția valorilor rezolvate de aplicație acceptat
 necesită suport explicit în programul de instalare înainte de a putea fi
 utilizate de pachete.
 
+### Reguli condiționale pentru câmpuri
+
+Un câmp poate avea o listă `conditional_rules` pentru aplicația mobilă.
+Regulile pot ascunde câmpul, îl pot face obligatoriu sau doar pentru citire,
+pot seta o valoare literală sau pot copia valoarea altui câmp. Formularul web
+clasic ignoră aceste reguli.
+
+Fiecare regulă conține `conditions` și cel puțin un efect. O condiție indică prin
+`name` un identificator de coloană din același formular. `values` folosește
+una dintre opțiunile `exact`, `regexp`, `range` și `not-range`.
+Comparațiile folosesc șiruri de caractere, iar intervalele cer atât `min`,
+cât și `max`. Folosiți `AND` sau `OR` pentru a combina condițiile.
+Expresiile regulate folosesc sintaxa comună PCRE și JavaScript. Nu sunt
+acceptate aserțiunile retrospective, grupurile denumite și modificatorii
+din expresie.
+
+`field-state` acceptă opțiunile booleene `hidden`, `obligatory` și `readonly`.
+Când condiția încetează să fie îndeplinită, câmpul revine la starea configurată.
+Un câmp ascuns se salvează gol. `field-value` acceptă fie un șir în `set`,
+fie un identificator de coloană în `copy-from` și se aplică atunci când
+condiția devine adevărată.
+
+Înainte de instalare, aplicați actualizarea Supervisor **Conditional field
+rules**. Programul de instalare adaptează referințele la coloanele instalate,
+iar Project API transmite regulile aplicației mobile. La actualizarea unui
+protocol, programul aplică regulile doar câmpurilor noi.
+
+```yaml
+- column: individual_count
+  type: numeric
+  conditional_rules:
+    - conditions: {name: observed, values: {exact: "yes"}}
+      field-state: {hidden: false, obligatory: true}
+```
+
+### Tipuri de câmpuri și de stocare
+
+
 Compatibilitatea dintre tipurile câmpurilor și cele de stocare în versiunea 1:
 
 | Tip de câmp în formular | Coloană compatibilă |

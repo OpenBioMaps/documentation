@@ -33,6 +33,9 @@ Az OpenBioMaps használata
 
    user_interface
    data_collection
+   project_workflows
+   form_editor
+   municipality_dashboard
    data_management
    data_access
    mobile_applications
