@@ -47,10 +47,18 @@ define('PROTOCOL_INSTALLER_GITLAB_CATALOGUE_PATH', 'catalog.yml');
 ## Identifiers and names
 
 Tables, columns, forms, and lists have stable package-local IDs. References use
-these IDs, never suggested database names. IDs use lowercase letters, digits,
-and underscores, begin with a letter, and are unique within their respective
-kind. `suggested_name` is a human-readable local name for newly created objects;
-it is a hint and can be changed or mapped to a compatible existing object.
+these IDs. IDs use lowercase letters, digits, and underscores and begin with a
+letter. Table, form, and list IDs are each unique within their own kind. Column
+IDs must be unique across all tables in the package.
+
+The `suggested_name` is a proposed name for a newly created object. The same
+column `suggested_name` can appear in different tables. For example, a camera
+table can declare `id: camera_serial_number` and an SD card table can declare
+`id: sd_card_serial_number`, both with `suggested_name: serial_number`. Use
+the respective `id` in form fields and table-backed list references.
+
+The proposed name can be changed, and the object can be mapped to a compatible
+existing object.
 Packages must not specify a database, schema, project table name, or database
 owner.
 

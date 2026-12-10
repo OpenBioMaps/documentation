@@ -51,12 +51,21 @@ define('PROTOCOL_INSTALLER_GITLAB_CATALOGUE_PATH', 'catalog.yml');
 ## Azonosítók és nevek
 
 A táblák, oszlopok, űrlapok és listák stabil, csomagon belüli azonosítókkal
-rendelkeznek. A hivatkozások ezeket használják, soha nem a javasolt
-adatbázisneveket. Az azonosítók kisbetűket, számjegyeket és aláhúzásjeleket
-tartalmazhatnak, betűvel kezdődnek, és az adott elemtípuson belül egyediek.
-A `suggested_name` az újonnan létrehozott objektumok ember számára olvasható
-helyi neve; ez javaslat, amely módosítható, illetve az objektum egy kompatibilis
-meglévő objektumhoz rendelhető. A csomagok nem adhatnak meg adatbázist, sémát,
+rendelkeznek. A hivatkozások ezeket az azonosítókat használják. Az azonosítók
+kisbetűket, számjegyeket és aláhúzásjeleket tartalmazhatnak, és betűvel kezdődnek.
+A táblák, űrlapok és listák azonosítói a saját elemtípusukon belül egyediek.
+Az oszlopok `id` értékeinek a csomag összes táblájában egyedinek kell lenniük.
+
+A `suggested_name` az újonnan létrehozott objektum javasolt neve. Külön
+táblákban megegyezhet az oszlopok `suggested_name` értéke. A kamerák táblájában
+például lehet `id: camera_serial_number`, az SD-kártyák táblájában pedig
+`id: sd_card_serial_number`, mindkettőnél `suggested_name: serial_number`
+értékkel. Az űrlapmezőkben és a táblából származó listák hivatkozásaiban az
+adott oszlop `id` értékét kell használni.
+
+A javasolt név módosítható, az objektum pedig kompatibilis meglévő objektumhoz
+rendelhető.
+A csomagok nem adhatnak meg adatbázist, sémát,
 projekttáblanevet vagy adatbázis-tulajdonost.
 
 Minden tábla megad egy `target` értéket:

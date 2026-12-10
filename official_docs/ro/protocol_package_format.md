@@ -52,12 +52,22 @@ define('PROTOCOL_INSTALLER_GITLAB_CATALOGUE_PATH', 'catalog.yml');
 ## Identificatoare și nume
 
 Tabelele, coloanele, formularele și listele au identificatoare stabile, locale
-pachetului. Referințele utilizează aceste identificatoare, niciodată numele
-sugerate pentru baza de date. Identificatoarele utilizează litere mici, cifre
-și caractere de subliniere, încep cu o literă și sunt unice în cadrul tipului
-de element respectiv. `suggested_name` este un nume local lizibil pentru
-obiectele nou create; este o sugestie care poate fi modificată, iar obiectul
-poate fi asociat cu unul existent compatibil. Pachetele nu trebuie să specifice
+pachetului. Referințele utilizează aceste identificatoare. Identificatoarele
+încep cu o literă și pot conține litere mici, cifre și caractere de subliniere.
+Identificatoarele tabelelor, formularelor și listelor sunt unice în cadrul
+tipului lor. Valorile `id` ale coloanelor trebuie să fie unice în toate tabelele
+din pachet.
+
+Câmpul `suggested_name` indică numele propus pentru un obiect nou. Coloanele
+din tabele diferite pot avea aceeași valoare pentru `suggested_name`. De
+exemplu, tabelul camerelor poate folosi `id: camera_serial_number`, iar tabelul
+cardurilor SD poate folosi `id: sd_card_serial_number`, ambele cu
+`suggested_name: serial_number`. În câmpurile formularelor și în referințele
+listelor bazate pe tabele se folosește valoarea `id` a coloanei respective.
+
+Numele propus poate fi modificat, iar obiectul poate fi asociat cu un obiect
+existent compatibil.
+Pachetele nu trebuie să specifice
 o bază de date, o schemă, un nume de tabel al proiectului sau un proprietar al
 bazei de date.
 
