@@ -42,6 +42,21 @@ helyett használja a projektadminisztrációs felületet. A konfiguráció közv
 módosítását szerveradminisztrátornak kell elvégeznie, és a módosításokat a
 felhasználók számára történő üzembe helyezés előtt tesztelni kell.
 
+Kezdőlap-elrendezések felhasználói körönként
+--------------------------------------------
+
+A Gridbox kezdőlap-szerkesztő közönségválasztójával szerkesztheti az
+alapértelmezett elrendezést, vagy külön elrendezést adhat meg
+projektadminisztrátoroknak, bejelentkezett felhasználóknak és projektcsoportoknak.
+Bejelentkezés után a projektadminisztrátori elrendezés élvez elsőbbséget,
+utána az első illeszkedő csoport elrendezése, majd a bejelentkezetteké.
+A látogatók és a megfelelő elrendezés nélküli felhasználók az alapértelmezett
+változatot látják.
+
+Válasszon képernyőszélességhez tartozó töréspontot az oszlopok, a térközök
+és az elemek elhelyezésének módosításához. Mentés után ellenőrizze a kezdőlapot
+a célzott képernyőszélességeken, minden beállított körhöz tartozó fiókkal.
+
 Egyéni oldalalkalmazás
 ----------------------
 
@@ -164,3 +179,15 @@ A következő képernyőképek különböző projektek nyitóoldalait mutatják 
 
    Integrált egyéni projektkezelő alkalmazást tartalmazó beépített
    nyitóoldal.
+
+Helyi alkalmazástéma-felülírások
+--------------------------------
+
+A projekt az alkalmazástéma egyes fájljait felülírhatja. Helyezze a
+helyettesítő fájlt a ``local/styles/app/<template>/`` könyvtárba a
+``styles/app/<template>/`` alatti fájllal azonos relatív útvonalon. A többi
+fájlt az alaptéma biztosítja. A rendszer a nézeteket, nézetrészleteket és
+nézetmodelleket külön keresi. Meglévő Apache-projektnél futtassa a Supervisor
+**Enable application theme asset inheritance** frissítését, hogy a
+felülírt fájlok a szokásos téma-URL-en legyenek elérhetők. A kezdőlap témája
+külön állítható be.

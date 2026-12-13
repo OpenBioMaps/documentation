@@ -21,6 +21,19 @@ câmpuri.
    anumit client.
 
 
+Editarea surselor de liste
+----------------------------
+
+Editorul listelor oferă liste manuale și liste bazate pe baze de date.
+Sursele List Manager și Clasificare apar când sunt activate și disponibile
+pentru formular. Verificați setările și previzualizarea înainte de salvare.
+Fila JSON editează aceeași definiție și oferă sugestii de chei și valori.
+Pentru listele bazate pe baze de date, selectați schema, tabelul și coloanele
+de valori și etichete, apoi adăugați prefiltrele necesare. Sursa Clasificare
+este descrisă în :doc:`Organizarea monitorizării pe teren <project_workflows>`.
+
+Pentru interfața web a formularelor API, consultați :doc:`Editorul de formulare <form_editor>`.
+
 Lista formularelor disponibile
 ------------------------------
 

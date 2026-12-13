@@ -125,6 +125,9 @@ Ecranul hărții
 Ecranul hărții este utilizat pentru vizualizarea observațiilor înregistrate
 și a locațiilor permanente de eșantionare.
 
+Pentru geometriile partajate prin sarcini, consultați pașii de sincronizare
+și lucru pe teren din :doc:`Organizarea monitorizării pe teren <project_workflows>`.
+
 Informațiile afișate pe hartă depind de proiectul selectat, de datele
 descărcate și de configurația proiectului.
 

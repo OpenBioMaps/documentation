@@ -15,6 +15,24 @@ with the files shipped with the version being deployed.
 Do not store real passwords, client secrets, encryption keys, or other
 credentials in documentation or a source-code repository.
 
+Request and sign-in limits
+==========================
+
+Supervisor's **Request security check** reports the Redis connection and
+whether the request check is enabled. Use ``supervisor security status``
+to inspect it from the command line. The ``enable`` and ``disable`` subcommands
+manage the system-wide setting. Individual projects can enable it with
+``SECURITY_CHECK`` in their configuration.
+
+When traffic exceeds the configured request limits, the project can ask
+visitors to complete a human check. Failed password sign-ins are rate
+limited through the same Redis connection when the check is enabled.
+On reverse-proxy deployments, configure Apache to recognise the client
+address from the trusted proxy so users are counted by their own addresses.
+If Redis is unavailable, the application logs the error and continues
+serving requests.
+
+
 Supervisor
 ==========
 
@@ -43,6 +61,21 @@ project administration interface.
 
 Restrict access to Supervisor to trusted administrators. Use HTTPS and a
 strong, unique password, and consider additional network-level restrictions.
+
+Maintenance windows
+-------------------
+
+In Supervisor, set a date and duration in minutes or hours for a system
+or project maintenance window. An active system window takes precedence over
+a project window. The status shows the schedule in the server time zone.
+A notice appears during the final 24 hours before the window begins.
+
+When saving the schedule, copy the generated access code from the
+confirmation screen. During maintenance, enter it on the maintenance page
+to continue using the site. Normal sign-in and project permissions still
+apply. A code is scoped to the current system or project window. Generate a
+new code to replace a lost one or revoke access without ending the window.
+Existing IP-based exceptions require a generated code on this release.
 
 Regenerating the Supervisor password
 ------------------------------------

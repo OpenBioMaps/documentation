@@ -76,6 +76,24 @@ használhatók lennének.
    adatbázis-objektumok biztonságosan importálhatók-e.
 
 
+CSV-adatok importálása
+----------------------
+
+Az **Adatbázistáblák és oszlopok** felületen nyissa meg a táblaimportálást.
+Válassza ki a célsémát, adja meg a tábla nevét és válassza ki a CSV-fájlt.
+Állítsa be a mezőelválasztót, az idézőjelet és a karakterkódolást, majd
+importálás előtt ellenőrizze az előnézetet. Az új táblanév legfeljebb 24
+karakteres, kisbetűvel vagy aláhúzással kezdődik, és számjegyeket is tartalmazhat.
+
+A meglévő céltábla adatainak megtartásához hagyja üresen a meglévő sorok
+törlésére szolgáló jelölőnégyzetet. Az egyes hibás sorokat a soronkénti
+hibajelentéssel keresheti meg. Importálás után ellenőrizze a táblát, és szükség
+szerint állítsa be a projektben a szerepeit és űrlapjait. Ha az importálás
+nem elérhető, kérje a szerveradminisztrátortól a CSV-feldolgozó ellenőrzését.
+A telepítéshez a Supervisor **CSV import python environment install**
+frissítése szükséges.
+
+
 Táblák és oszlopok elnevezése
 -----------------------------
 
@@ -465,6 +483,11 @@ következő dokumentált kategóriákhoz rendelhetők:
 
 A taxontáblában tárolt neveket a taxonokhoz kapcsolódó keresési felületek,
 valamint a taxonneveket felismerő vagy javító háttérfolyamatok használják.
+
+A Linnaeus szerkesztőben a projektben beállított névnyelvek használhatók.
+A módosítások mentésig piszkozatban maradnak, és a megszakítással elvethetők.
+Az áttekintőbe visszatérve megmaradnak a szűrők, az aktuális oldal és a
+kijelölés. Az összes kijelölése az aktuális találati oldalra vonatkozik.
 
 .. TODO: Meg kell erősíteni a kategóriák jelenlegi neveit, és szükség
    esetén javítani kell a ``misspelled`` szó forrásfelületen szereplő

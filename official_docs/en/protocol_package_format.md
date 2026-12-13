@@ -47,10 +47,18 @@ define('PROTOCOL_INSTALLER_GITLAB_CATALOGUE_PATH', 'catalog.yml');
 ## Identifiers and names
 
 Tables, columns, forms, and lists have stable package-local IDs. References use
-these IDs, never suggested database names. IDs use lowercase letters, digits,
-and underscores, begin with a letter, and are unique within their respective
-kind. `suggested_name` is a human-readable local name for newly created objects;
-it is a hint and can be changed or mapped to a compatible existing object.
+these IDs. IDs use lowercase letters, digits, and underscores and begin with a
+letter. Table, form, and list IDs are each unique within their own kind. Column
+IDs must be unique across all tables in the package.
+
+The `suggested_name` is a proposed name for a newly created object. The same
+column `suggested_name` can appear in different tables. For example, a camera
+table can declare `id: camera_serial_number` and an SD card table can declare
+`id: sd_card_serial_number`, both with `suggested_name: serial_number`. Use
+the respective `id` in form fields and table-backed list references.
+
+The proposed name can be changed, and the object can be mapped to a compatible
+existing object.
 Packages must not specify a database, schema, project table name, or database
 owner.
 
@@ -133,6 +141,40 @@ The `list` property is required for `list`, `autocomplete`, and
 values, except for the currently supported application-resolved defaults
 `_email`, `_login_name`, and `_login_email`. Other magic values require explicit
 installer support before packages can use them.
+
+### Conditional field rules
+
+A field can define a `conditional_rules` list for the mobile app. The rules
+can hide a field, make it required or read-only, set a literal value or copy
+another field's value. The classic web form ignores these rules.
+
+Each rule has `conditions` and at least one effect. A condition refers to a
+column ID from the same form by `name`. Its `values` uses one of `exact`,
+`regexp`, `range` or `not-range`. Comparisons use strings, and both `min` and
+`max` are required for ranges. Use `AND` or `OR` to combine conditions.
+Regular expressions use the subset shared by PCRE and JavaScript. Look-behind,
+named groups and inline modifiers are unsupported.
+
+`field-state` accepts boolean `hidden`, `obligatory` and `readonly` flags.
+When the condition stops matching, the field returns to its configured state.
+A hidden field is saved empty. `field-value` accepts either a string `set`
+or a `copy-from` column ID and runs when the condition becomes true.
+
+Before installation, apply the Supervisor update **Conditional field rules**.
+The installer remaps references to the installed columns, and the Project API
+serves the rules to the mobile app. On upgrade, the installer applies rules
+only to new fields.
+
+```yaml
+- column: individual_count
+  type: numeric
+  conditional_rules:
+    - conditions: {name: observed, values: {exact: "yes"}}
+      field-state: {hidden: false, obligatory: true}
+```
+
+### Field and storage types
+
 
 Version 1 field and storage type compatibility is:
 

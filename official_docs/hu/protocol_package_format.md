@@ -51,12 +51,21 @@ define('PROTOCOL_INSTALLER_GITLAB_CATALOGUE_PATH', 'catalog.yml');
 ## Azonosítók és nevek
 
 A táblák, oszlopok, űrlapok és listák stabil, csomagon belüli azonosítókkal
-rendelkeznek. A hivatkozások ezeket használják, soha nem a javasolt
-adatbázisneveket. Az azonosítók kisbetűket, számjegyeket és aláhúzásjeleket
-tartalmazhatnak, betűvel kezdődnek, és az adott elemtípuson belül egyediek.
-A `suggested_name` az újonnan létrehozott objektumok ember számára olvasható
-helyi neve; ez javaslat, amely módosítható, illetve az objektum egy kompatibilis
-meglévő objektumhoz rendelhető. A csomagok nem adhatnak meg adatbázist, sémát,
+rendelkeznek. A hivatkozások ezeket az azonosítókat használják. Az azonosítók
+kisbetűket, számjegyeket és aláhúzásjeleket tartalmazhatnak, és betűvel kezdődnek.
+A táblák, űrlapok és listák azonosítói a saját elemtípusukon belül egyediek.
+Az oszlopok `id` értékeinek a csomag összes táblájában egyedinek kell lenniük.
+
+A `suggested_name` az újonnan létrehozott objektum javasolt neve. Külön
+táblákban megegyezhet az oszlopok `suggested_name` értéke. A kamerák táblájában
+például lehet `id: camera_serial_number`, az SD-kártyák táblájában pedig
+`id: sd_card_serial_number`, mindkettőnél `suggested_name: serial_number`
+értékkel. Az űrlapmezőkben és a táblából származó listák hivatkozásaiban az
+adott oszlop `id` értékét kell használni.
+
+A javasolt név módosítható, az objektum pedig kompatibilis meglévő objektumhoz
+rendelhető.
+A csomagok nem adhatnak meg adatbázist, sémát,
 projekttáblanevet vagy adatbázis-tulajdonost.
 
 Minden tábla megad egy `target` értéket:
@@ -148,6 +157,43 @@ literális értékek, kivéve a jelenleg támogatott, alkalmazás által feloldo
 `_email`, `_login_name` és `_login_email` alapértékeket. Más speciális értékek
 csak akkor használhatók a csomagokban, ha a telepítő kifejezetten támogatja
 őket.
+
+### Feltételes mezőszabályok
+
+Egy mezőhöz `conditional_rules` lista adható meg a mobilalkalmazás számára.
+A szabály elrejtheti a mezőt, kötelezővé vagy csak olvashatóvá teheti,
+rögzített értéket állíthat be, vagy másik mezőből másolhat. A klasszikus webes
+űrlap figyelmen kívül hagyja ezeket a szabályokat.
+
+Minden szabályban szerepel a `conditions` és legalább egy művelet. A feltétel
+`name` kulcsa ugyanazon űrlap egyik oszlopazonosítójára hivatkozik. A `values`
+az `exact`, `regexp`, `range` vagy `not-range` egyikét tartalmazza. Az
+összehasonlítások szöveges értékeket használnak. Tartományhoz a `min` és a
+`max` is szükséges. A feltételek `AND` vagy `OR` alatt kombinálhatók.
+A reguláris kifejezések a PCRE és a JavaScript közös részhalmazát használják.
+A visszatekintés, az elnevezett csoportok és a kifejezésbe írt módosítók
+nem támogatottak.
+
+A `field-state` logikai `hidden`, `obligatory` és `readonly` jelzőket fogad.
+A feltétel megszűnésekor a mező visszaáll a beállított állapotába. A rejtett
+mező üresen mentődik. A `field-value` szöveges `set` értéket vagy
+`copy-from` oszlopazonosítót fogad, és a feltétel teljesülésekor lép működésbe.
+
+Telepítés előtt alkalmazza a Supervisor **Conditional field rules**
+frissítését. A telepítő a hivatkozásokat a telepített oszlopokra képezi le,
+a Project API pedig továbbítja a szabályokat a mobilalkalmazásnak.
+Frissítéskor a telepítő csak az új mezőkön alkalmazza a szabályokat.
+
+```yaml
+- column: individual_count
+  type: numeric
+  conditional_rules:
+    - conditions: {name: observed, values: {exact: "yes"}}
+      field-state: {hidden: false, obligatory: true}
+```
+
+### Mező- és tárolási típusok
+
 
 Az 1. verzió mező- és tárolási típusainak kompatibilitása:
 

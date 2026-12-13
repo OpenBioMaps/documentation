@@ -300,7 +300,66 @@ If an upload form uses an `obm_geometry` field, its map control can offer a
 **Geometry from list** option. Selecting a named shape inserts its WKT
 geometry into the upload field.
 
+From the profile geometry page, filter your own, shared and public shapes.
+Upload GeoJSON or KML, or select the component files of a Shapefile together.
+Use the geometry list to inspect shapes on the map or export a selection.
+The administration view also shows effective mobile upload access, including
+shares created by survey tasks.
+
 **Parameters:** None. The module uses its dedicated administration interface.
+
+See :doc:`Organising field surveys <project_workflows>` for the workflow that combines geometry management, classification, task assignment and knowledge tests.
+
+### `form_editor`
+
+See :doc:`Form editor <form_editor>`.
+
+### `municipality_dashboard`
+
+See :doc:`Municipality dashboard <municipality_dashboard>`.
+
+### `nextcloud_attachment_sync`
+
+From OpenBioMaps 5.31, `nextcloud_attachment_sync` copies newly linked
+attachments from selected upload forms to Nextcloud. Rules are per form,
+so forms writing to the same table can use different destinations. Files stay
+available in OpenBioMaps at their original URLs. Existing attachments are
+outside the initial sync. Later edits or removals leave completed copies in
+Nextcloud.
+
+The copy runs after a successful submission. Web, mobile and API submissions
+can all contribute attachments, including new files linked during an edit.
+The copied filename includes a stable attachment identifier to distinguish
+files that have the same original name.
+
+1. Ask the server administrator to bind a secret reference to the HTTPS
+   Nextcloud URL, service-account username and app-password environment
+   variable in `NEXTCLOUD_ATTACHMENT_SYNC_SECRETS` in the project's
+   `local_vars.php.inc`. The app password must be available to both the web
+   service and the :doc:`background worker <jobs>`.
+2. In **Project administration → Modules**, register and enable the module at
+   project level with **Everybody** access and no group restriction. Open its
+   administration page as a project master. Enter the registered URL and
+   username, select the secret reference and set a relative destination root.
+   The connection check verifies write access by creating and deleting a test file.
+3. Save the settings and add an enabled rule for each form to synchronise.
+   Choose a relative directory template such as `{user}/{date}` or
+   `{user}/{record.site_code}`. Use the field picker and preview to check the
+   path. Submit a test attachment and verify the completed job.
+4. Check pending and failed jobs on the module page. Correct the problem and
+   retry failed jobs there. Retries use the original destination settings.
+   Disabling the module pauses new transfers and keeps the rules, history
+   and copies. An in-progress transfer may finish.
+
+`{user}` means the OpenBioMaps user adding the attachment and `{date}` is the
+submission day in the project's time zone. `{list_id}` uses the observation
+list ID. `{record.<column>}` reads the saved record. `{upload.<column>}` and
+`{list.<column>}` read the upload and list header respectively. Use
+`{upload.metadata.<key>}` or `{list.metadata.<key>}` for a scalar metadata value.
+A missing required value can prevent the copy until the problem is resolved.
+
+The module uses the shared background worker. The camera-trap integration
+has its own settings.
 
 ### `photos`
 
@@ -587,17 +646,6 @@ installation file and access requirements before enabling it.
 
 **Parameters:** None documented.
 
-### `nextcloud_connect`
-
-The `nextcloud_connect` module connects OpenBioMaps to a Nextcloud server. It
-provides user-profile integration and issues JWT tokens for authentication.
-
-Nextcloud URLs, credentials, signing secrets, token lifetimes, and TLS
-validation must be configured securely through the mechanisms expected by the
-installed release.
-
-**Parameters:** None documented.
-
 ### `validation`
 
 The `validation` module provides an internal API and administration interface
@@ -668,28 +716,19 @@ The module implementation exposes methods including:
 
 ```json
 {
-  "layer_options": [
-    "kef_5 (layer_data_grid)",
-    "original (layer_data_points)"
-  ]
+  "layer_options": {
+    "original": ["layer_data_points", "layer_data_grid"],
+    "kef_5": ["layer_data_grid"]
+  },
+  "filter_query": ["layer_data_points"]
 }
 ```
 
-Each `layer_options` entry associates a geometry column with a MapServer
-layer:
-
-- the text before the parentheses is a column in `YOURTABLE_qgrids`; and
-- the text inside the parentheses is the corresponding MapServer layer name.
-
-In the example:
-
-- `kef_5` is a geometry column in `YOURTABLE_qgrids`;
-- `layer_data_grid` is the MapServer polygon layer used to display it;
-- `original` stores the source geometry; and
-- `layer_data_points` displays the original points.
-
-A grid geometry requires a compatible MapServer layer. For example,
-`layer_data_grid` must be a polygon layer if it displays polygon grids.
+Each key in `layer_options` names a geometry column in `YOURTABLE_qgrids`
+and maps to an ordered list of MapServer layer names. The first configured
+key is the default. `filter_query` optionally restricts the query to the
+listed layer names. When upgrading an earlier configuration, convert the old
+list of strings with layer names in parentheses to this object format.
 
 #### Grid table
 
@@ -1379,6 +1418,10 @@ filters. Like `text_filter`, it contributes conditions to the SQL query.
 
 Further settings may be managed through the module's user interface or
 project-specific configuration.
+
+To open records for an observation list, use the list summary link or query
+with `obm_observation_list_id:<uuid>`. The filter reads the list ID from the
+project's upload metadata.
 
 ### `transform_data`
 

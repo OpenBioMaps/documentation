@@ -74,6 +74,26 @@ corespunzătoare înainte de a putea fi utilizate prin aplicația web.
    afara interfeței pot fi importate în siguranță.
 
 
+Importul datelor CSV
+--------------------
+
+În secțiunea **Tabele și coloane ale bazei de date**, deschideți importul de
+tabele. Selectați schema destinație, introduceți numele tabelului și alegeți
+fișierul CSV. Stabiliți separatorul, caracterul de citare și codificarea,
+apoi verificați previzualizarea înainte de import. Numele unui tabel nou
+poate avea cel mult 24 de caractere și începe cu o literă mică sau cu
+caracterul de subliniere. Caracterele următoare pot include și cifre.
+
+Pentru a păstra datele unui tabel destinație existent, lăsați debifată opțiunea
+de ștergere a rândurilor existente. Activați raportarea erorilor pe rând dacă
+trebuie să identificați rândurile cu probleme. După import, verificați tabelul
+și configurați după caz rolurile și formularele sale în proiect. Dacă importul
+nu este disponibil, cereți administratorului serverului să verifice instalarea
+procesorului CSV.
+Instalarea necesită actualizarea Supervisor **CSV import python environment
+install**.
+
+
 Denumirea tabelelor și coloanelor
 ---------------------------------
 
@@ -461,6 +481,11 @@ documentate:
 Denumirile stocate în tabelul de taxoni sunt utilizate de interfețele de
 căutare asociate taxonilor și de activitățile de fundal care detectează sau
 corectează denumirile taxonilor.
+
+În editorul Linnaeus, folosiți limbile configurate în proiect pentru
+denumiri. Modificările rămân în ciornă până la salvare și pot fi abandonate
+prin anulare. La revenirea la listă se păstrează filtrele, pagina și selecția.
+Selectarea tuturor se aplică paginii curente de rezultate.
 
 .. TODO: Confirmați denumirile actuale ale categoriilor și corectați, dacă
    este necesar, ortografia lui ``misspelled`` în interfața sursă.

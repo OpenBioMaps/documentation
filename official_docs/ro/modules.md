@@ -341,8 +341,72 @@ Dacă un formular de încărcare utilizează un câmp `obm_geometry`, controlul
 hărții acestuia poate oferi opțiunea **Geometry from list**. Selectarea unei
 forme denumite inserează geometria WKT a acesteia în câmpul de încărcare.
 
+Pe pagina de geometrii din profil, filtrați formele proprii, partajate și
+publice. Încărcați un fișier GeoJSON sau KML ori selectați împreună fișierele
+componente ale unui Shapefile. Din listă puteți inspecta formele pe hartă sau
+exporta selecția. Pagina de administrare arată accesul efectiv pentru
+încărcare din aplicația mobilă, inclusiv accesul acordat prin sarcini de teren.
+
 **Parametri:** Niciunul. Modulul utilizează interfața sa de administrare
 dedicată.
+
+Consultați :doc:`Organizarea monitorizării pe teren <project_workflows>` pentru fluxul care combină geometriile, clasificarea, repartizarea sarcinilor și testele de cunoștințe.
+
+### `form_editor`
+
+Consultați :doc:`Editorul de formulare <form_editor>`.
+
+### `municipality_dashboard`
+
+Consultați :doc:`Tabloul de bord al localităților <municipality_dashboard>`.
+
+### `nextcloud_attachment_sync`
+
+Începând cu OpenBioMaps 5.31, `nextcloud_attachment_sync` copiază în Nextcloud
+atașamentele adăugate prin formularele de încărcare selectate. Regulile se
+stabilesc pentru fiecare formular, astfel încât două formulare care scriu în
+același tabel pot avea destinații diferite. Fișierele rămân disponibile în
+OpenBioMaps la adresele inițiale. Sincronizarea inițială acoperă atașamentele
+noi. Editările sau eliminările ulterioare păstrează copiile din Nextcloud.
+
+Copierea începe după trimiterea cu succes. Sunt incluse trimiterile prin web,
+aplicația mobilă și API, precum și fișierele noi asociate în timpul unei
+editări. Numele copiei include un identificator stabil al atașamentului,
+care diferențiază fișierele cu același nume inițial.
+
+1. Cereți administratorului serverului să asocieze o referință de secret cu
+   adresa HTTPS Nextcloud, numele contului de serviciu și variabila de mediu
+   care conține parola de aplicație. Configurarea se face în
+   `NEXTCLOUD_ATTACHMENT_SYNC_SECRETS` din fișierul `local_vars.php.inc` al
+   proiectului. Parola trebuie să fie disponibilă serviciului web și
+   :doc:`procesului de lucru în fundal <jobs>`.
+2. În **Administrarea proiectului → Module**, înregistrați și activați modulul
+   la nivel de proiect, cu acces pentru toată lumea și fără restricții de grup.
+   Deschideți pagina modulului ca administrator de proiect. Introduceți
+   adresa și numele de utilizator înregistrate, selectați referința secretului
+   și stabiliți directorul rădăcină relativ. Verificarea conexiunii testează
+   dreptul de scriere prin crearea și ștergerea unui fișier de test.
+3. Salvați setările și adăugați o regulă activă pentru fiecare formular de
+   sincronizat. Alegeți un șablon de director relativ, de exemplu
+   `{user}/{date}` sau `{user}/{record.site_code}`. Verificați calea cu
+   selectorul de câmpuri și previzualizarea, apoi trimiteți un atașament de
+   test și verificați rezultatul.
+4. Verificați sarcinile în așteptare și cele eșuate pe pagina modulului.
+   După remedierea problemei, relansați sarcinile eșuate de aici.
+   Reîncercările folosesc destinația inițială. Dezactivarea oprește preluarea
+   de noi transferuri și păstrează regulile, istoricul și copiile.
+   Un transfer în curs se poate încheia.
+
+`{user}` desemnează utilizatorul OpenBioMaps care adaugă atașamentul, iar
+`{date}` este ziua trimiterii în fusul orar al proiectului. `{list_id}` este
+identificatorul listei de observații. `{record.<column>}` citește înregistrarea
+salvată. `{upload.<column>}` citește încărcarea, iar `{list.<column>}` citește
+antetul listei. Folosiți `{upload.metadata.<key>}` sau `{list.metadata.<key>}`
+pentru o valoare scalară din metadate. Lipsa unei valori obligatorii poate
+bloca transferul până la remedierea problemei.
+
+Modulul folosește procesul comun de lucru în fundal. Integrarea camerelor cu
+senzori are propriile setări.
 
 ### `photos`
 
@@ -651,18 +715,6 @@ activa.
 
 **Parametri:** Niciunul documentat.
 
-### `nextcloud_connect`
-
-Modulul `nextcloud_connect` conectează OpenBioMaps la un server Nextcloud.
-Acesta oferă integrarea profilului utilizatorului și emite tokenuri JWT
-pentru autentificare.
-
-URL-urile Nextcloud, datele de autentificare, secretele de semnare, duratele
-de viață ale tokenurilor și validarea TLS trebuie configurate în siguranță
-prin mecanismele preconizate de versiunea instalată.
-
-**Parametri:** Niciunul documentat.
-
 ### `validation`
 
 Modulul `validation` oferă un API intern și o interfață de administrare
@@ -737,31 +789,19 @@ Implementarea modulului expune metode care includ:
 
 ```json
 {
-  "layer_options": [
-    "kef_5 (layer_data_grid)",
-    "original (layer_data_points)"
-  ]
+  "layer_options": {
+    "original": ["layer_data_points", "layer_data_grid"],
+    "kef_5": ["layer_data_grid"]
+  },
+  "filter_query": ["layer_data_points"]
 }
 ```
 
-Fiecare intrare `layer_options` asociază o coloană de geometrie cu un strat
-MapServer:
-
-- textul dinaintea parantezelor este o coloană din `YOURTABLE_qgrids`; și
-- textul din interiorul parantezelor este numele stratului MapServer
-  corespunzător.
-
-În exemplu:
-
-- `kef_5` este o coloană de geometrie din `YOURTABLE_qgrids`;
-- `layer_data_grid` este stratul poligonal MapServer utilizat pentru
-  afișarea acesteia;
-- `original` stochează geometria sursă; și
-- `layer_data_points` afișează punctele originale.
-
-O geometrie de grilă necesită un strat MapServer compatibil. De exemplu,
-`layer_data_grid` trebuie să fie un strat poligonal dacă afișează grile
-poligonale.
+Fiecare cheie din `layer_options` identifică o coloană de geometrie din
+`YOURTABLE_qgrids` și are ca valoare o listă ordonată de nume de straturi
+MapServer. Prima cheie este cea implicită. Opțional, `filter_query` restrânge
+interogarea la straturile enumerate. La actualizare, convertiți vechea listă
+de șiruri cu nume de straturi în paranteze la acest format de obiect.
 
 #### Tabelul grilei
 
@@ -1478,6 +1518,10 @@ La fel ca `text_filter`, acesta adaugă condiții interogării SQL.
 
 Setările suplimentare pot fi gestionate prin interfața cu utilizatorul a
 modulului sau prin configurația specifică proiectului.
+
+Pentru a deschide înregistrările unei liste de observații, folosiți linkul
+din sinteza listei sau interogarea `obm_observation_list_id:<uuid>`. Filtrul
+citește identificatorul listei din metadatele încărcărilor proiectului.
 
 ### `transform_data`
 

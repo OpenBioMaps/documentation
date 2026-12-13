@@ -52,12 +52,22 @@ define('PROTOCOL_INSTALLER_GITLAB_CATALOGUE_PATH', 'catalog.yml');
 ## Identificatoare și nume
 
 Tabelele, coloanele, formularele și listele au identificatoare stabile, locale
-pachetului. Referințele utilizează aceste identificatoare, niciodată numele
-sugerate pentru baza de date. Identificatoarele utilizează litere mici, cifre
-și caractere de subliniere, încep cu o literă și sunt unice în cadrul tipului
-de element respectiv. `suggested_name` este un nume local lizibil pentru
-obiectele nou create; este o sugestie care poate fi modificată, iar obiectul
-poate fi asociat cu unul existent compatibil. Pachetele nu trebuie să specifice
+pachetului. Referințele utilizează aceste identificatoare. Identificatoarele
+încep cu o literă și pot conține litere mici, cifre și caractere de subliniere.
+Identificatoarele tabelelor, formularelor și listelor sunt unice în cadrul
+tipului lor. Valorile `id` ale coloanelor trebuie să fie unice în toate tabelele
+din pachet.
+
+Câmpul `suggested_name` indică numele propus pentru un obiect nou. Coloanele
+din tabele diferite pot avea aceeași valoare pentru `suggested_name`. De
+exemplu, tabelul camerelor poate folosi `id: camera_serial_number`, iar tabelul
+cardurilor SD poate folosi `id: sd_card_serial_number`, ambele cu
+`suggested_name: serial_number`. În câmpurile formularelor și în referințele
+listelor bazate pe tabele se folosește valoarea `id` a coloanei respective.
+
+Numele propus poate fi modificat, iar obiectul poate fi asociat cu un obiect
+existent compatibil.
+Pachetele nu trebuie să specifice
 o bază de date, o schemă, un nume de tabel al proiectului sau un proprietar al
 bazei de date.
 
@@ -152,6 +162,44 @@ implicite sunt literale, cu excepția valorilor rezolvate de aplicație acceptat
 în prezent: `_email`, `_login_name` și `_login_email`. Alte valori speciale
 necesită suport explicit în programul de instalare înainte de a putea fi
 utilizate de pachete.
+
+### Reguli condiționale pentru câmpuri
+
+Un câmp poate avea o listă `conditional_rules` pentru aplicația mobilă.
+Regulile pot ascunde câmpul, îl pot face obligatoriu sau doar pentru citire,
+pot seta o valoare literală sau pot copia valoarea altui câmp. Formularul web
+clasic ignoră aceste reguli.
+
+Fiecare regulă conține `conditions` și cel puțin un efect. O condiție indică prin
+`name` un identificator de coloană din același formular. `values` folosește
+una dintre opțiunile `exact`, `regexp`, `range` și `not-range`.
+Comparațiile folosesc șiruri de caractere, iar intervalele cer atât `min`,
+cât și `max`. Folosiți `AND` sau `OR` pentru a combina condițiile.
+Expresiile regulate folosesc sintaxa comună PCRE și JavaScript. Nu sunt
+acceptate aserțiunile retrospective, grupurile denumite și modificatorii
+din expresie.
+
+`field-state` acceptă opțiunile booleene `hidden`, `obligatory` și `readonly`.
+Când condiția încetează să fie îndeplinită, câmpul revine la starea configurată.
+Un câmp ascuns se salvează gol. `field-value` acceptă fie un șir în `set`,
+fie un identificator de coloană în `copy-from` și se aplică atunci când
+condiția devine adevărată.
+
+Înainte de instalare, aplicați actualizarea Supervisor **Conditional field
+rules**. Programul de instalare adaptează referințele la coloanele instalate,
+iar Project API transmite regulile aplicației mobile. La actualizarea unui
+protocol, programul aplică regulile doar câmpurilor noi.
+
+```yaml
+- column: individual_count
+  type: numeric
+  conditional_rules:
+    - conditions: {name: observed, values: {exact: "yes"}}
+      field-state: {hidden: false, obligatory: true}
+```
+
+### Tipuri de câmpuri și de stocare
+
 
 Compatibilitatea dintre tipurile câmpurilor și cele de stocare în versiunea 1:
 

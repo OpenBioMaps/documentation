@@ -126,6 +126,9 @@ Térképképernyő
 A térképképernyő a rögzített megfigyelések és az állandó mintavételi helyek
 megtekintésére szolgál.
 
+A feladathoz megosztott alakzatok szinkronizálását és terepi használatát a
+:doc:`Terepi felmérések szervezése <project_workflows>` fejezet mutatja be.
+
 A térképen megjelenő információk a kiválasztott projekttől, a letöltött
 adatoktól és a projekt konfigurációjától függnek.
 
